@@ -228,6 +228,14 @@ button:disabled {
   color: #657382;
 }
 
+.clipboard-helper {
+  position: fixed;
+  top: -1000px;
+  left: -1000px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media (min-width: 801px) {
   .result {
     position: sticky;

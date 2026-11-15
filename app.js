@@ -137,10 +137,10 @@ Antes de responder:
   function fallbackCopy(text) {
     const helper = document.createElement("textarea");
     helper.value = text;
+    helper.className = "clipboard-helper";
     helper.setAttribute("readonly", "");
-    helper.style.position = "fixed";
-    helper.style.top = "-1000px";
-    helper.style.opacity = "0";
+    helper.setAttribute("aria-hidden", "true");
+    helper.tabIndex = -1;
     document.body.appendChild(helper);
     helper.select();
 

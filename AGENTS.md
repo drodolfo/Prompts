@@ -7,6 +7,7 @@ Prompt builder for Microsoft Copilot: a static, dependency-free page.
 - `index.html` — markup and form.
 - `styles.css` — all styles (no inline style attributes).
 - `app.js` — all behavior, wrapped in an IIFE and loaded with `defer`.
+- `netlify.toml` — deploy config and security headers.
 - No build step, package manager, or test suite.
 
 ## Run / verify
@@ -16,6 +17,8 @@ Prompt builder for Microsoft Copilot: a static, dependency-free page.
 - Manual check: fill the four required fields, "Generar prompt", "Copiar prompt",
   "Descargar .txt", reload to confirm the draft is restored, then "Limpiar".
 - `node --check app.js` catches syntax errors.
+- CSP and security headers come from Netlify; local `file://` or
+  `python3 -m http.server` will not send them.
 
 ## Editing
 
@@ -31,10 +34,18 @@ Prompt builder for Microsoft Copilot: a static, dependency-free page.
   is interpolated into the prompt and would become an XSS vector.
 - The draft persists in `localStorage` under `prompt-builder:draft:v1`. Keep
   values as JSON strings and handle storage failures (private mode).
-- Clipboard: `navigator.clipboard` requires a secure context. Keep the
-  `execCommand` fallback and the manual-selection path.
-- No CSP meta on purpose: `'self'` is unreliable over `file://`. If the page is
-  always served over HTTP, a strict CSP is viable now that JS/CSS are external.
+- Clipboard: `navigator.clipboard` works on the HTTPS deploy. Keep the
+  `execCommand` fallback and the manual-selection path for local `file://` use.
+- CSP is enforced in `netlify.toml` with `script-src`/`style-src 'self'`: no
+  inline `<script>`, `<style>`, `style="..."`, or `onclick`. Add new code in
+  `app.js`/`styles.css`; update the header only for genuinely external resources.
+
+## Deploy
+
+- Netlify publishes the repo root (`publish = "."`) with no build command;
+  pushing `main` triggers a deploy when the site is linked.
+- `netlify.toml` sets CSP, HSTS, `nosniff`, `DENY` framing, `no-referrer`,
+  a restrictive `Permissions-Policy`, and `must-revalidate` caching.
 
 ## Git
 
