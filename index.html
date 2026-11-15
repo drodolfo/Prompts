@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Constructor de Prompts para Copilot</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f5f7fb;
+        color: #182230;
+      }
+      header {
+        background: linear-gradient(135deg, #182b49, #176b87);
+        color: white;
+        padding: 28px 7%;
+      }
+      header h1 {
+        margin: 0 0 8px;
+        font-size: 30px;
+      }
+      header p {
+        margin: 0;
+        opacity: 0.9;
+      }
+
+      main {
+        max-width: 1150px;
+        margin: 28px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .card {
+        background: white;
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+      }
+      h2 {
+        color: #174f67;
+        margin-top: 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin: 18px 0 6px;
+      }
+      .hint {
+        font-size: 13px;
+        color: #657382;
+        margin-bottom: 7px;
+      }
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid #ccd5df;
+        border-radius: 8px;
+        padding: 11px;
+        font: inherit;
+        background: white;
+      }
+      textarea {
+        min-height: 82px;
+        resize: vertical;
+      }
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: #168aad;
+        box-shadow: 0 0 0 3px #d9f1f6;
+      }
+      .required {
+        color: #c33838;
+      }
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 18px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .generate {
+        width: 100%;
+        margin-top: 22px;
+        background: #087e8b;
+        color: white;
+      }
+      .copy {
+        background: #e8f4f6;
+        color: #075c66;
+        margin-top: 12px;
+      }
+      #prompt {
+        white-space: pre-wrap;
+        background: #f7fafc;
+        border: 1px solid #dce4ea;
+        border-radius: 8px;
+        padding: 16px;
+        min-height: 300px;
+        line-height: 1.5;
+      }
+      .status {
+        padding: 12px;
+        border-radius: 8px;
+        background: #eef8f1;
+        color: #216739;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>✨ Constructor de Prompts</h1>
+      <p>
+        Completá los campos y obtené un prompt claro y estructurado para
+        Microsoft Copilot.
+      </p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1. ¿Qué necesito cargar?</h2>
+
+        <label>🎯 Objetivo <span class="required">*</span></label>
+        <div class="hint">
+          ¿Qué querés que Copilot haga? Ej.: analizar, comparar, resumir,
+          redactar o detectar diferencias.
+        </div>
+        <textarea
+          id="goal"
+          placeholder="Ej.: Comparar dos versiones de una formulación e identificar cambios relevantes."
+        ></textarea>
+
+        <label>🧩 Contexto <span class="required">*</span></label>
+        <div class="hint">
+          Explicá la situación, proceso y por qué necesitás el resultado.
+        </div>
+        <textarea
+          id="context"
+          placeholder="Ej.: Trabajo en formulaciones y necesito revisar cambios antes de actualizar información en SAP."
+        ></textarea>
+
+        <label>📚 Fuente <span class="required">*</span></label>
+        <div class="hint">
+          Indicá qué información debe utilizar: archivo, tabla, procedimiento,
+          datos de SAP, texto proporcionado, etc.
+        </div>
+        <textarea
+          id="source"
+          placeholder="Ej.: Utilizá únicamente las dos tablas de formulación que adjunto."
+        ></textarea>
+
+        <label>📋 Resultado esperado <span class="required">*</span></label>
+        <div class="hint">Definí cómo querés recibir la respuesta.</div>
+        <textarea
+          id="expect"
+          placeholder="Ej.: Tabla con componente, valor anterior, nuevo valor, diferencia y observaciones."
+        ></textarea>
+
+        <label>🧠 Rol de Copilot</label>
+        <select id="role">
+          <option>Especialista en análisis de datos y procesos</option>
+          <option>Especialista en SAP</option>
+          <option>Especialista en formulaciones</option>
+          <option>Especialista en calidad</option>
+          <option>Redactor técnico</option>
+        </select>
+
+        <label>⚠️ Restricciones</label>
+        <textarea
+          id="rules"
+          placeholder="Ej.: No inventes datos. Si falta información, indicá qué dato falta antes de concluir."
+        ></textarea>
+
+        <button class="generate" onclick="generate()">Generar prompt</button>
+      </section>
+
+      <section class="card">
+        <h2>2. Prompt generado</h2>
+        <div class="status" id="status">
+          Completá Objetivo, Contexto, Fuente y Resultado esperado.
+        </div>
+        <div id="prompt">Tu prompt aparecerá acá.</div>
+        <button class="copy" onclick="copyPrompt()">📋 Copiar prompt</button>
+      </section>
+    </main>
+
+    <script>
+      function generate() {
+        const goal = document.getElementById("goal").value.trim();
+        const context = document.getElementById("context").value.trim();
+        const source = document.getElementById("source").value.trim();
+        const expect = document.getElementById("expect").value.trim();
+        const role = document.getElementById("role").value;
+        const rules = document.getElementById("rules").value.trim();
+
+        const missing = [];
+        if (!goal) missing.push("Objetivo");
+        if (!context) missing.push("Contexto");
+        if (!source) missing.push("Fuente");
+        if (!expect) missing.push("Resultado esperado");
+
+        if (missing.length) {
+          document.getElementById("status").textContent =
+            "⚠️ Falta completar: " + missing.join(", ");
+          return;
+        }
+
+        const prompt = `Actuá como ${role}.
+
+OBJETIVO
+${goal}
+
+CONTEXTO
+${context}
+
+FUENTE DE INFORMACIÓN
+${source}
+
+RESULTADO ESPERADO
+${expect}
+
+RESTRICCIONES
+${rules || "No inventes información. Diferenciá claramente los datos disponibles de cualquier supuesto. Si falta información crítica, indicá qué dato falta."}
+
+Antes de responder:
+1. Verificá que disponés de la información necesaria.
+2. Identificá inconsistencias o datos faltantes.
+3. No completes datos desconocidos mediante suposiciones.
+4. Presentá el resultado de forma clara, concreta y orientada a la acción.`;
+
+        document.getElementById("prompt").textContent = prompt;
+        document.getElementById("status").textContent =
+          "✅ Prompt completo y listo para usar.";
+      }
+
+      function copyPrompt() {
+        const text = document.getElementById("prompt").textContent;
+        navigator.clipboard.writeText(text);
+        document.getElementById("status").textContent = "✅ Prompt copiado.";
+      }
+    </script>
+  </body>
+</html>
