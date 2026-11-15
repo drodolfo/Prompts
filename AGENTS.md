@@ -22,8 +22,8 @@ Single-page prompt builder for Microsoft Copilot. Everything lives in `index.htm
 - `generate()` and `copyPrompt()` are global functions called from inline `onclick`
   attributes. Renaming them or moving the script to a module breaks the buttons.
 
-## Git gotcha
+## Git
 
-The git repository root is `/Users/diego` (the home directory), not this folder, and it
-has no commits yet. `git status` here reports the entire home directory. Scope git
-commands to this directory explicitly and never commit without asking.
+This folder is its own repository (branch `main`). Note that `/Users/diego` is also
+initialized as an unrelated git repo with no commits; run git commands from this folder
+so they resolve here. No remote is configured yet.
