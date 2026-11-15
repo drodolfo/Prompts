@@ -26,4 +26,4 @@ Single-page prompt builder for Microsoft Copilot. Everything lives in `index.htm
 
 This folder is its own repository (branch `main`). Note that `/Users/diego` is also
 initialized as an unrelated git repo with no commits; run git commands from this folder
-so they resolve here. No remote is configured yet.
+so they resolve here. `origin` is `github.com/drodolfo/Prompts`, branch `main`.
