@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Prompt builder for Microsoft Copilot: a static, dependency-free page.
+Generic prompt builder: a static, dependency-free page.
 
 ## Files
 

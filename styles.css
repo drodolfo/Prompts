@@ -17,17 +17,12 @@ body {
 header {
   background: linear-gradient(135deg, #182b49, #176b87);
   color: white;
-  padding: 28px 7%;
+  padding: 16px 7%;
 }
 
 header h1 {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 4vw, 30px);
-}
-
-header p {
   margin: 0;
-  opacity: 0.9;
+  font-size: clamp(21px, 3vw, 25px);
 }
 
 main {
@@ -249,7 +244,7 @@ button:disabled {
   }
 
   header {
-    padding: 24px 5%;
+    padding: 14px 5%;
   }
 
   .card {
