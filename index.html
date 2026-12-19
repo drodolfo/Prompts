@@ -8,143 +8,449 @@
       content="Completá los campos y generá un prompt claro y estructurado."
     />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#182b49" />
+    <meta name="theme-color" content="#164e4a" />
     <title>Constructor de Prompts</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23164e4a'/%3E%3Ctext x='32' y='44' font-family='Georgia, serif' font-size='36' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <script src="app.js?v=7" defer></script>
   </head>
   <body>
-    <header>
-      <h1>✨ Constructor de Prompts</h1>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+        <path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7L19 17Z" />
+      </symbol>
+      <symbol id="i-document" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 2v6h6" />
+        <path d="M8 13h8" />
+        <path d="M8 17h6" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M20 21a8 8 0 0 0-16 0" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5" />
+        <path d="M12 8h.01" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M9 6h12" />
+        <path d="M9 12h12" />
+        <path d="M9 18h12" />
+        <path d="m3 6 2 2 3-3" />
+        <path d="m3 12 2 2 3-3" />
+        <path d="m3 18 2 2 3-3" />
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24">
+        <path d="M4 21v-7" />
+        <path d="M4 10V3" />
+        <path d="M12 21v-9" />
+        <path d="M12 8V3" />
+        <path d="M20 21v-5" />
+        <path d="M20 12V3" />
+        <path d="M1 14h6" />
+        <path d="M9 8h6" />
+        <path d="M17 16h6" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m13 6 6 6-6 6" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M3 6h18" />
+        <path d="M8 6V4h8v2" />
+        <path d="M19 6l-1 14H6L5 6" />
+        <path d="M10 11v5" />
+        <path d="M14 11v5" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 21h14" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="#i-spark" /></svg>
+          </span>
+          <div class="brand-text">
+            <h1>Constructor de Prompts</h1>
+            <p>Instrucciones claras y estructuradas para Copilot</p>
+          </div>
+        </div>
+        <span class="header-badge">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+          Privado · sin servidor
+        </span>
+      </div>
     </header>
 
     <main>
-      <section class="card" aria-labelledby="form-title">
-        <h2 id="form-title">1. ¿Qué necesito cargar?</h2>
+      <div class="workspace">
+        <div class="editor-column">
+          <section class="card" aria-labelledby="form-title">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">Paso 1</p>
+                <h2 id="form-title">Datos de la tarea</h2>
+                <p class="card-subtitle">
+                  Los campos marcados con <span class="required">*</span> son
+                  obligatorios.
+                </p>
+              </div>
+              <div class="progress-badge">
+                <strong id="progress-count">0/4</strong>
+                <span>completos</span>
+              </div>
+            </div>
 
-        <form id="prompt-form" novalidate>
-          <label for="goal"
-            >🎯 Objetivo <span class="required" aria-hidden="true">*</span></label
-          >
-          <p class="hint" id="goal-hint">
-            ¿Qué querés que haga el asistente? Ej.: analizar, comparar,
-            resumir, redactar o detectar diferencias.
-          </p>
-          <textarea
-            id="goal"
-            name="goal"
-            required
-            aria-required="true"
-            aria-describedby="goal-hint"
-            placeholder="Ej.: Comparar dos versiones de una formulación e identificar cambios relevantes."
-          ></textarea>
-          <p class="counter" id="goal-count">0 caracteres</p>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
 
-          <label for="context"
-            >🧩 Contexto <span class="required" aria-hidden="true">*</span></label
-          >
-          <p class="hint" id="context-hint">
-            Explicá la situación, proceso y por qué necesitás el resultado.
-          </p>
-          <textarea
-            id="context"
-            name="context"
-            required
-            aria-required="true"
-            aria-describedby="context-hint"
-            placeholder="Ej.: Trabajo en formulaciones y necesito revisar cambios antes de actualizar información en SAP."
-          ></textarea>
-          <p class="counter" id="context-count">0 caracteres</p>
+            <form id="prompt-form" novalidate>
+              <fieldset>
+                <legend>
+                  <svg class="icon legend-icon" aria-hidden="true">
+                    <use href="#i-document" />
+                  </svg>
+                  <span class="legend-index" aria-hidden="true">01</span>
+                  Instrucción principal
+                </legend>
 
-          <label for="source"
-            >📚 Fuente <span class="required" aria-hidden="true">*</span></label
-          >
-          <p class="hint" id="source-hint">
-            Indicá qué información debe utilizar: archivo, tabla, procedimiento,
-            datos de SAP, texto proporcionado, etc.
-          </p>
-          <textarea
-            id="source"
-            name="source"
-            required
-            aria-required="true"
-            aria-describedby="source-hint"
-            placeholder="Ej.: Utilizá únicamente las dos tablas de formulación que adjunto."
-          ></textarea>
-          <p class="counter" id="source-count">0 caracteres</p>
+                <div class="field">
+                  <label for="goal">
+                    <svg class="icon field-icon" aria-hidden="true">
+                      <use href="#i-target" />
+                    </svg>
+                    <span>Objetivo <span class="required" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="hint" id="goal-hint">
+                    ¿Qué querés que haga el asistente? Ej.: analizar, comparar,
+                    resumir, redactar o detectar diferencias.
+                  </p>
+                  <textarea
+                    id="goal"
+                    name="goal"
+                    required
+                    aria-required="true"
+                    aria-describedby="goal-hint"
+                    placeholder="Ej.: Comparar dos versiones de una formulación e identificar cambios relevantes."
+                  ></textarea>
+                  <p class="counter" id="goal-count">0 caracteres</p>
+                </div>
 
-          <label for="expect"
-            >📋 Resultado esperado
-            <span class="required" aria-hidden="true">*</span></label
-          >
-          <p class="hint" id="expect-hint">
-            Definí cómo querés recibir la respuesta.
-          </p>
-          <textarea
-            id="expect"
-            name="expect"
-            required
-            aria-required="true"
-            aria-describedby="expect-hint"
-            placeholder="Ej.: Tabla con componente, valor anterior, nuevo valor, diferencia y observaciones."
-          ></textarea>
-          <p class="counter" id="expect-count">0 caracteres</p>
+                <div class="field">
+                  <label for="context">
+                    <svg class="icon field-icon" aria-hidden="true">
+                      <use href="#i-info" />
+                    </svg>
+                    <span>Contexto <span class="required" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="hint" id="context-hint">
+                    Explicá la situación, el proceso y por qué necesitás el
+                    resultado.
+                  </p>
+                  <textarea
+                    id="context"
+                    name="context"
+                    required
+                    aria-required="true"
+                    aria-describedby="context-hint"
+                    placeholder="Ej.: Trabajo en formulaciones y necesito revisar cambios antes de actualizar información en SAP."
+                  ></textarea>
+                  <p class="counter" id="context-count">0 caracteres</p>
+                </div>
 
-          <label for="role">🧠 Rol del asistente</label>
-          <select id="role" name="role">
-            <option>Especialista en análisis de datos y procesos</option>
-            <option>Especialista en SAP</option>
-            <option>Especialista en formulaciones</option>
-            <option>Especialista en calidad</option>
-            <option>Redactor técnico</option>
-          </select>
+                <div class="field">
+                  <label for="source">
+                    <svg class="icon field-icon" aria-hidden="true">
+                      <use href="#i-book" />
+                    </svg>
+                    <span>Fuente <span class="required" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="hint" id="source-hint">
+                    Indicá qué información debe utilizar: archivo, tabla,
+                    procedimiento, datos de SAP, texto proporcionado, etc.
+                  </p>
+                  <textarea
+                    id="source"
+                    name="source"
+                    required
+                    aria-required="true"
+                    aria-describedby="source-hint"
+                    placeholder="Ej.: Utilizá únicamente las dos tablas de formulación que adjunto."
+                  ></textarea>
+                  <p class="counter" id="source-count">0 caracteres</p>
+                </div>
 
-          <label for="rules">⚠️ Restricciones</label>
-          <textarea
-            id="rules"
-            name="rules"
-            placeholder="Ej.: No inventes datos. Si falta información, indicá qué dato falta antes de concluir."
-          ></textarea>
-          <p class="counter" id="rules-count">0 caracteres</p>
+                <div class="field">
+                  <label for="expect">
+                    <svg class="icon field-icon" aria-hidden="true">
+                      <use href="#i-list" />
+                    </svg>
+                    <span>Resultado esperado <span class="required" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="hint" id="expect-hint">
+                    Definí cómo querés recibir la respuesta.
+                  </p>
+                  <textarea
+                    id="expect"
+                    name="expect"
+                    required
+                    aria-required="true"
+                    aria-describedby="expect-hint"
+                    placeholder="Ej.: Tabla con componente, valor anterior, nuevo valor, diferencia y observaciones."
+                  ></textarea>
+                  <p class="counter" id="expect-count">0 caracteres</p>
+                </div>
+              </fieldset>
 
-          <div class="actions">
-            <button type="submit" class="generate">Generar prompt</button>
-            <button type="button" class="secondary" id="clear">Limpiar</button>
-          </div>
+              <fieldset>
+                <legend>
+                  <svg class="icon legend-icon" aria-hidden="true">
+                    <use href="#i-user" />
+                  </svg>
+                  <span class="legend-index" aria-hidden="true">02</span>
+                  Perfil de trabajo
+                </legend>
 
-          <p class="note">
-            🔒 El borrador se guarda solo en este navegador; la página no envía
+                <div class="field">
+                  <label for="template">
+                    <svg class="icon field-icon" aria-hidden="true">
+                      <use href="#i-spark" />
+                    </svg>
+                    <span>Plantilla recomendada</span>
+                  </label>
+                  <p class="hint" id="template-hint">
+                    Cargá un punto de partida según el tipo de tarea. Podés
+                    editar todo.
+                  </p>
+                  <div class="select-wrap">
+                    <select
+                      id="template"
+                      name="template"
+                      aria-describedby="template-hint"
+                    >
+                      <option value="">Ninguna (empezar desde cero)</option>
+                      <option value="proceso">
+                        Ingeniero de procesos farmacéuticos
+                      </option>
+                      <option value="formulacion">
+                        Formulaciones y cálculos farmacéuticos
+                      </option>
+                      <option value="planificacion">
+                        Planificación y optimización matemática
+                      </option>
+                      <option value="datos">
+                        Analista de datos y soluciones Excel
+                      </option>
+                      <option value="auditor">
+                        Auditor técnico y verificador de resultados
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="role">
+                      <svg class="icon field-icon" aria-hidden="true">
+                        <use href="#i-user" />
+                      </svg>
+                      <span>Rol del asistente</span>
+                    </label>
+                    <p class="hint" id="role-hint">
+                      Podés dejar el rol básico o elegir un especialista.
+                    </p>
+                    <div class="select-wrap">
+                      <select id="role" name="role" aria-describedby="role-hint">
+                        <option value="general">Asistente general</option>
+                        <option value="formulaciones">
+                          Especialista en formulaciones farmacéuticas
+                        </option>
+                        <option value="procesos">
+                          Ingeniero de procesos industriales/farmacéuticos
+                        </option>
+                        <option value="planificacion">
+                          Especialista en planificación de producción
+                        </option>
+                        <option value="datos">
+                          Analista de datos avanzado
+                        </option>
+                        <option value="desarrollo">
+                          Desarrollador de software
+                        </option>
+                        <option value="calidad">
+                          Especialista en calidad farmacéutica y GMP
+                        </option>
+                        <option value="operaciones">
+                          Consultor en gestión de operaciones
+                        </option>
+                        <option value="comunicacion">
+                          Especialista en comunicación corporativa
+                        </option>
+                        <option value="auditor">
+                          Auditor técnico independiente
+                        </option>
+                        <option value="proyectos">
+                          Especialista en gestión de proyectos
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="mode">
+                      <svg class="icon field-icon" aria-hidden="true">
+                        <use href="#i-sliders" />
+                      </svg>
+                      <span>Nivel de exigencia</span>
+                    </label>
+                    <p class="hint" id="mode-hint">
+                      Indicá cómo querés que trabaje.
+                    </p>
+                    <div class="select-wrap">
+                      <select id="mode" name="mode" aria-describedby="mode-hint">
+                        <option value="">Sin modo específico</option>
+                        <option value="ejecutivo">
+                          Ejecutivo: conclusiones y decisiones
+                        </option>
+                        <option value="tecnico">
+                          Técnico: cálculos, fundamentos y metodología
+                        </option>
+                        <option value="critico">
+                          Crítico: supuestos, errores y riesgos
+                        </option>
+                        <option value="optimizacion">
+                          Optimización: alternativas y comparación
+                        </option>
+                        <option value="implementacion">
+                          Implementación: herramientas y entregables
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>
+                  <svg class="icon legend-icon" aria-hidden="true">
+                    <use href="#i-shield" />
+                  </svg>
+                  <span class="legend-index" aria-hidden="true">03</span>
+                  Restricciones
+                </legend>
+                <div class="field">
+                  <label for="rules" class="sr-only">Restricciones</label>
+                  <p class="hint" id="rules-hint">
+                    Reglas adicionales para el asistente. Si las dejás vacías, se
+                    aplican las predeterminadas.
+                  </p>
+                  <textarea
+                    id="rules"
+                    name="rules"
+                    aria-describedby="rules-hint"
+                    placeholder="Ej.: No inventes datos. Si falta información, indicá qué dato falta antes de concluir."
+                  ></textarea>
+                  <p class="counter" id="rules-count">0 caracteres</p>
+                </div>
+              </fieldset>
+
+              <div class="form-actions">
+                <button type="submit" class="generate">
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  Generar prompt
+                </button>
+                <button type="button" class="secondary" id="clear">
+                  <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+                  Limpiar
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <p class="privacy-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+            El borrador se guarda solo en este navegador. La página no envía
             información a ningún servidor.
           </p>
-        </form>
-      </section>
+        </div>
 
-      <section class="card result" id="result-panel" aria-labelledby="result-title">
-        <h2 id="result-title">2. Prompt generado</h2>
-        <div
-          class="status status--info"
-          id="status"
-          role="status"
-          aria-live="polite"
-        >
-          Completá Objetivo, Contexto, Fuente y Resultado esperado.
-        </div>
-        <div class="prompt" id="prompt" tabindex="0">
-          Tu prompt aparecerá acá.
-        </div>
-        <div class="actions">
-          <button type="button" class="copy" id="copy" disabled>
-            📋 Copiar prompt
-          </button>
-          <button type="button" class="secondary" id="download" disabled>
-            ⬇️ Descargar .txt
-          </button>
-        </div>
-      </section>
+        <section class="card result" id="result-panel" aria-labelledby="result-title">
+          <div class="card-head result-head">
+            <div>
+              <p class="eyebrow">Paso 2</p>
+              <h2 id="result-title">Prompt generado</h2>
+              <p class="card-subtitle">Listo para copiar, revisar o descargar.</p>
+            </div>
+          </div>
+
+          <div
+            class="status status--info"
+            id="status"
+            role="status"
+            aria-live="polite"
+          >
+            <svg class="icon status-icon" aria-hidden="true">
+              <use href="#i-info" />
+            </svg>
+            <span id="status-text">Completá Objetivo, Contexto, Fuente y Resultado esperado.</span>
+          </div>
+
+          <div class="prompt" id="prompt" tabindex="0">
+            Tu prompt aparecerá acá.
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="copy" id="copy" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+              <span id="copy-label">Copiar prompt</span>
+            </button>
+            <button type="button" class="secondary" id="download" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+              Descargar .txt
+            </button>
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>
