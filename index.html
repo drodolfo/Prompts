@@ -12,10 +12,10 @@
     <title>Constructor de Prompts</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23164e4a'/%3E%3Ctext x='32' y='44' font-family='Georgia, serif' font-size='36' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23164e4a'/%3E%3Cpath%20d='M32%2012l4.3%2012.4L49%2029l-12.7%204.6L32%2046l-4.3-12.4L15%2029l12.7-4.6L32%2012Z'%20fill='none'%20stroke='white'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css?v=7" />
-    <script src="app.js?v=7" defer></script>
+    <link rel="stylesheet" href="styles.css?v=9" />
+    <script src="app.js?v=9" defer></script>
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -111,7 +111,7 @@
           </span>
           <div class="brand-text">
             <h1>Constructor de Prompts</h1>
-            <p>Instrucciones claras y estructuradas para Copilot</p>
+            <p>Instrucciones claras y estructuradas para cualquier asistente</p>
           </div>
         </div>
         <span class="header-badge">
@@ -154,6 +154,7 @@
                   Instrucción principal
                 </legend>
 
+                <div class="field-grid field-grid--inputs">
                 <div class="field">
                   <label for="goal">
                     <svg class="icon field-icon" aria-hidden="true">
@@ -239,6 +240,7 @@
                     placeholder="Ej.: Tabla con componente, valor anterior, nuevo valor, diferencia y observaciones."
                   ></textarea>
                   <p class="counter" id="expect-count">0 caracteres</p>
+                </div>
                 </div>
               </fieldset>
 

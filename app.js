@@ -416,10 +416,12 @@
     markPromptAvailable();
     setStatus("Prompt completo y listo para usar.", "success");
 
-    if (window.matchMedia("(max-width: 800px)").matches) {
-      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-      promptEl.focus({ preventScroll: true });
-    }
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultPanel.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+    promptEl.focus({ preventScroll: true });
   });
 
   copyBtn.addEventListener("click", async () => {
@@ -464,7 +466,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "prompt-copilot.txt";
+    link.download = "prompt-generado.txt";
     document.body.appendChild(link);
     link.click();
     link.remove();
